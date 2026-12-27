@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: mishkat-islamic-quiz
+    env: node
+    plan: free
+    buildCommand: ""
+    startCommand: npm start
+    healthCheckPath: /api/presence
+    autoDeploy: true
