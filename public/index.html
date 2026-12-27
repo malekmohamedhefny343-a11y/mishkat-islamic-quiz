@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مِشكاة — منصة التحديات والأسئلة الإسلامية اليومية</title>
+  <meta name="description" content="منصة تفاعلية باللغة العربية لاختبار المعلومات الإسلامية في قصص الأنبياء، السيرة النبوية والغزوات، والمعلومات القرآنية والتاريخية بمستويات متدرجة وأسئلة تتجدد يوميًا." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <button type="button" class="brand" id="btnHomeBrand" aria-label="العودة للرئيسية">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L14.9 7.1L20.7 6.3L17.9 11.4L22 15.6L16.3 16.9L15.1 22.5L12 17.8L8.9 22.5L7.7 16.9L2 15.6L6.1 11.4L3.3 6.3L9.1 7.1L12 2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" fill="rgba(246,231,196,0.18)" />
+            <circle cx="12" cy="12" r="2.6" fill="currentColor" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">مِشكاة</span>
+          <span class="brand-sub">تحديات إسلامية يومية</span>
+        </span>
+      </button>
+
+      <div class="header-actions">
+        <div class="presence-pill" title="عدد الزوار المتواجدين في الموقع الآن" aria-live="polite">
+          <span class="presence-dot" aria-hidden="true"></span>
+          <span>متصل الآن: <strong id="onlineCountText">1</strong></span>
+        </div>
+
+        <button type="button" class="btn btn-gold btn-sm hidden" id="btnAdminNav">
+          لوحة التحكم
+        </button>
+
+        <div class="user-chip hidden" id="userChip">
+          <span class="user-avatar" id="userAvatar">م</span>
+          <span id="userNameText">مستخدم</span>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnLogout" title="تسجيل الخروج">خروج</button>
+        </div>
+
+        <button type="button" class="btn btn-secondary btn-sm" id="btnOpenAuth">
+          تسجيل الدخول
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== HOME VIEW ==================== -->
+    <section id="viewHome" class="view-panel">
+      <div class="hero">
+        <svg class="hero-ornament" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+          <path d="M100 10L123 64L180 58L142 100L180 142L123 136L100 190L77 136L20 142L58 100L20 58L77 64L100 10Z" stroke="currentColor" stroke-width="2" />
+          <circle cx="100" cy="100" r="36" stroke="currentColor" stroke-width="2" />
+          <circle cx="100" cy="100" r="68" stroke="currentColor" stroke-width="1.2" stroke-dasharray="6 6" />
+        </svg>
+
+        <div class="hero-content">
+          <h1 class="hero-title">اختبر معرفتك الإسلامية في تحدٍ يتجدد كل يوم</h1>
+          <p class="hero-subtitle">
+            منصة عربية سريعة وممتعة عبر مستويات متدرجة تبدأ من <strong>المتوسط</strong> وتصعد إلى <strong>الصعب جدًا</strong>، مع شرح مختصر ومفيد عقب كل سؤال لتثبيت المعلومة، وإمكانية نسخ ومشاركة نتيجتك لتحدي أصدقائك دون تسجيل معقد.
+          </p>
+          <div class="hero-cta-row">
+            <button type="button" class="btn btn-primary btn-lg" id="btnStartDaily">
+              ابدأ تحدي اليوم
+            </button>
+            <a href="#sectionsArea" class="btn btn-secondary btn-lg">
+              اختر قسمًا محددًا
+            </a>
+          </div>
+        </div>
+
+        <aside class="daily-card" aria-label="حالة تحدي اليوم">
+          <div class="daily-card-label">تحدي اليوم</div>
+          <div class="daily-card-date" id="dailyDateText">جارٍ التحميل...</div>
+
+          <div class="countdown-box">
+            <div class="countdown-title">تتجدد الأسئلة تلقائيًا بعد</div>
+            <div class="countdown-timer" id="dailyCountdown">--:--:--</div>
+          </div>
+
+          <div class="daily-stats-row">
+            <div class="daily-stat">
+              <div class="daily-stat-num" id="statTotalQuestions">45</div>
+              <div class="daily-stat-lbl">سؤال في البنك</div>
+            </div>
+            <div class="daily-stat">
+              <div class="daily-stat-num" id="statDailyCount">9</div>
+              <div class="daily-stat-lbl">أسئلة في تحدي اليوم</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <div id="sectionsArea">
+        <div class="section-header">
+          <div>
+            <h2 class="section-heading">الأقسام الرئيسية</h2>
+            <p class="section-desc">اختر مستوى الصعوبة ثم ابدأ التحدي في القسم الذي تفضّله</p>
+          </div>
+
+          <div class="difficulty-selector" role="group" aria-label="اختر مستوى الصعوبة">
+            <button type="button" class="diff-tab active" data-difficulty="progressive">متدرج تلقائيًا</button>
+            <button type="button" class="diff-tab" data-difficulty="medium">متوسط</button>
+            <button type="button" class="diff-tab" data-difficulty="hard">صعب</button>
+            <button type="button" class="diff-tab" data-difficulty="very_hard">صعب جدًا</button>
+          </div>
+        </div>
+
+        <div class="categories-grid">
+          <button type="button" class="category-card" data-cat="prophets" id="cardProphets">
+            <span class="category-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+              </svg>
+            </span>
+            <h3 class="category-title">قصص الأنبياء عليهم السلام</h3>
+            <p class="category-desc">رحلات الرسل ومعجزاتهم، ومواقفهم الخالدة التي قصّها الله تعالى علينا في القرآن الكريم.</p>
+            <div class="category-footer">
+              <span>ابدأ القسم ←</span>
+              <span class="category-count" id="countProphets">15 سؤالًا</span>
+            </div>
+          </button>
+
+          <button type="button" class="category-card" data-cat="seerah" id="cardSeerah">
+            <span class="category-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9" />
+                <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+              </svg>
+            </span>
+            <h3 class="category-title">السيرة النبوية والغزوات</h3>
+            <p class="category-desc">أحداث البعثة والهجرة النبوية، وتفاصيل الغزوات والمواقف العظيمة للصحابة الكرام.</p>
+            <div class="category-footer">
+              <span>ابدأ القسم ←</span>
+              <span class="category-count" id="countSeerah">15 سؤالًا</span>
+            </div>
+          </button>
+
+          <button type="button" class="category-card" data-cat="quran_history" id="cardQuranHistory">
+            <span class="category-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 4h7a3 3 0 0 1 3 3v13a2.5 2.5 0 0 0-2.5-2.5H2z" />
+                <path d="M22 4h-7a3 3 0 0 0-3 3v13a2.5 2.5 0 0 1 2.5-2.5H22z" />
+              </svg>
+            </span>
+            <h3 class="category-title">معلومات قرآنية وتاريخية</h3>
+            <p class="category-desc">أسرار السور والآيات وعلوم القرآن الكريم، إلى جانب أبرز محطات التاريخ الإسلامي.</p>
+            <div class="category-footer">
+              <span>ابدأ القسم ←</span>
+              <span class="category-count" id="countQuranHistory">15 سؤالًا</span>
+            </div>
+          </button>
+        </div>
+
+        <div class="features-strip">
+          <div class="feature-item">
+            <span class="feature-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+                <polyline points="17 6 23 6 23 12" />
+              </svg>
+            </span>
+            <div>
+              <div class="feature-title">صعوبة متدرجة بذكاء</div>
+              <div class="feature-text">تبدأ من المتوسط وتصل إلى الأسئلة الدقيقة والصعبة جدًا.</div>
+            </div>
+          </div>
+
+          <div class="feature-item">
+            <span class="feature-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 18h6" />
+                <path d="M10 22h4" />
+                <path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2v.3h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z" />
+              </svg>
+            </span>
+            <div>
+              <div class="feature-title">شرح فوري بعد كل إجابة</div>
+              <div class="feature-text">تعرف الإجابة الصحيحة مع شرح مختصر ومصدر لتثبيت المعلومة.</div>
+            </div>
+          </div>
+
+          <div class="feature-item">
+            <span class="feature-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="18" cy="5" r="3" />
+                <circle cx="6" cy="12" r="3" />
+                <circle cx="18" cy="19" r="3" />
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+              </svg>
+            </span>
+            <div>
+              <div class="feature-title">تحدَّ أصدقاءك فورًا</div>
+              <div class="feature-text">انسخ نتيجتك أو شاركها مباشرة عبر واتساب دون تسجيل.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== QUIZ VIEW ==================== -->
+    <section id="viewQuiz" class="view-panel hidden" aria-live="polite">
+      <div class="quiz-shell">
+        <div class="quiz-topbar">
+          <div class="quiz-meta">
+            <button type="button" class="btn btn-ghost btn-sm" id="btnExitQuiz">← الرئيسية</button>
+            <span class="badge badge-cat" id="quizCategoryBadge">تحدي اليوم</span>
+            <span class="badge badge-medium" id="quizDifficultyBadge">متوسط</span>
+          </div>
+          <div class="score-pill">
+            <span>النقاط:</span>
+            <span id="quizScoreText">0</span>
+          </div>
+        </div>
+
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="quizProgressFill"></div>
+        </div>
+
+        <article class="question-card">
+          <div class="question-counter">
+            <span id="questionCounterText">السؤال 1 من 9</span>
+            <span id="streakText"></span>
+          </div>
+          <h2 class="question-text" id="questionText">...</h2>
+
+          <div class="options-list" id="optionsList"></div>
+
+          <div class="explanation-box hidden" id="explanationBox">
+            <div class="explanation-status" id="explanationStatus"></div>
+            <p class="explanation-body" id="explanationBody"></p>
+            <div class="explanation-ref" id="explanationRef"></div>
+          </div>
+
+          <div class="quiz-footer hidden" id="quizFooter">
+            <button type="button" class="btn btn-primary btn-lg" id="btnNextQuestion">
+              السؤال التالي ←
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== RESULTS VIEW ==================== -->
+    <section id="viewResult" class="view-panel hidden">
+      <div class="result-card">
+        <div class="score-ring" id="scoreRing">
+          <div class="score-ring-inner">
+            <span class="score-big" id="resultScoreText">0/9</span>
+            <span class="score-sub" id="resultPctText">0%</span>
+          </div>
+        </div>
+
+        <h2 class="result-rank" id="resultRankText">أحسنت!</h2>
+        <p class="result-message" id="resultMessageText"></p>
+
+        <div class="result-breakdown" id="resultBreakdown"></div>
+
+        <div class="share-actions">
+          <button type="button" class="btn btn-primary btn-lg" id="btnCopyResult">
+            نسخ النتيجة لمشاركتها
+          </button>
+          <button type="button" class="btn btn-gold btn-lg" id="btnShareWhatsapp">
+            مشاركة عبر واتساب
+          </button>
+          <button type="button" class="btn btn-secondary btn-lg" id="btnNativeShare">
+            مشاركة
+          </button>
+        </div>
+
+        <div class="result-nav">
+          <button type="button" class="btn btn-secondary" id="btnRetryQuiz">إعادة التحدي</button>
+          <button type="button" class="btn btn-ghost" id="btnBackHomeFromResult">العودة للرئيسية</button>
+          <button type="button" class="btn btn-ghost" id="btnToggleReview">عرض مراجعة الإجابات</button>
+        </div>
+
+        <div class="review-list hidden" id="reviewList"></div>
+      </div>
+    </section>
+
+    <!-- ==================== ADMIN DASHBOARD VIEW ==================== -->
+    <section id="viewAdmin" class="view-panel hidden">
+      <div class="admin-header">
+        <div>
+          <h2 class="section-heading">لوحة التحكم</h2>
+          <p class="section-desc">متاحة حصريًا لحساب الإدارة: <strong dir="ltr" id="adminEmailDisplay">malekmohamedhefny343@gmail.com</strong></p>
+        </div>
+        <div class="hero-cta-row">
+          <button type="button" class="btn btn-secondary" id="btnBackHomeFromAdmin">العودة للموقع</button>
+          <button type="button" class="btn btn-primary" id="btnOpenAddQuestion">+ إضافة سؤال جديد</button>
+        </div>
+      </div>
+
+      <div class="admin-stats-grid">
+        <div class="stat-card">
+          <div class="stat-card-label">المتصلون الآن</div>
+          <div class="stat-card-value" id="admOnlineCount">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-label">إجمالي الأسئلة</div>
+          <div class="stat-card-value" id="admTotalQuestions">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-label">التحديات المكتملة</div>
+          <div class="stat-card-value" id="admTotalChallenges">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-label">الأعضاء المسجلون</div>
+          <div class="stat-card-value" id="admTotalUsers">0</div>
+        </div>
+      </div>
+
+      <div class="admin-panel">
+        <div class="admin-panel-head">
+          <div>
+            <h3 class="admin-panel-title">إدارة التجديد اليومي</h3>
+            <p class="section-desc">اليوم: <span id="admTodayDate">-</span> — النسخة اليومية: <strong id="admDailyVersion">v1</strong></p>
+          </div>
+          <div class="admin-daily-controls">
+            <label for="admDailyCountSelect" class="form-label" style="margin:0">عدد أسئلة تحدي اليوم:</label>
+            <select id="admDailyCountSelect" class="form-select" style="width:auto">
+              <option value="6">6 أسئلة</option>
+              <option value="9">9 أسئلة</option>
+              <option value="12">12 سؤالًا</option>
+            </select>
+            <button type="button" class="btn btn-gold" id="btnForceDailyRefresh">
+              تجديد أسئلة اليوم الآن
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="admin-panel">
+        <div class="admin-panel-head">
+          <h3 class="admin-panel-title">بنك الأسئلة</h3>
+          <span class="badge badge-cat" id="admFilteredCount">0 سؤال</span>
+        </div>
+
+        <div class="admin-filters">
+          <input type="text" class="form-input" id="admSearchInput" placeholder="ابحث في نص السؤال أو الشرح..." />
+          <select class="form-select" id="admFilterCat">
+            <option value="all">كل الأقسام</option>
+            <option value="prophets">قصص الأنبياء</option>
+            <option value="seerah">السيرة والغزوات</option>
+            <option value="quran_history">معلومات قرآنية وتاريخية</option>
+          </select>
+          <select class="form-select" id="admFilterDiff">
+            <option value="all">كل المستويات</option>
+            <option value="medium">متوسط</option>
+            <option value="hard">صعب</option>
+            <option value="very_hard">صعب جدًا</option>
+          </select>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>السؤال</th>
+                <th>القسم</th>
+                <th>المستوى</th>
+                <th>إجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="admQuestionsBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="admin-split">
+        <div class="admin-panel">
+          <h3 class="admin-panel-title" style="margin-bottom:14px">أحدث النتائج</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>اللاعب</th>
+                  <th>القسم</th>
+                  <th>النتيجة</th>
+                </tr>
+              </thead>
+              <tbody id="admResultsBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="admin-panel">
+          <h3 class="admin-panel-title" style="margin-bottom:14px">الحسابات المسجلة</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>الاسم</th>
+                  <th>البريد</th>
+                  <th>التحديات</th>
+                </tr>
+              </thead>
+              <tbody id="admUsersBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      مِشكاة — منصة عربية تفاعلية للأسئلة والتحديات الإسلامية تتجدد يوميًا · تعمل مباشرة من المتصفح على الجوال والكمبيوتر
+    </div>
+  </footer>
+
+  <!-- ==================== AUTH MODAL ==================== -->
+  <div class="modal-backdrop hidden" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="btnCloseAuth" aria-label="إغلاق">×</button>
+      <h2 class="modal-title" id="authModalTitle">حسابك في مِشكاة</h2>
+      <p class="modal-sub">اللعب متاح للجميع دون تسجيل. تسجيل الدخول اختياري لحفظ إحصائياتك.</p>
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" data-auth-mode="login">تسجيل الدخول</button>
+        <button type="button" class="auth-tab" data-auth-mode="register">حساب جديد</button>
+      </div>
+
+      <div class="form-error hidden" id="authError"></div>
+
+      <form id="authForm" novalidate>
+        <div class="form-group hidden" id="authNameGroup">
+          <label for="authName" class="form-label">الاسم</label>
+          <input type="text" id="authName" class="form-input" placeholder="مثال: مالك محمد" autocomplete="name" />
+        </div>
+        <div class="form-group">
+          <label for="authEmail" class="form-label">البريد الإلكتروني</label>
+          <input type="email" id="authEmail" class="form-input" placeholder="example@gmail.com" dir="ltr" autocomplete="email" required />
+        </div>
+        <div class="form-group">
+          <label for="authPassword" class="form-label">كلمة المرور</label>
+          <input type="password" id="authPassword" class="form-input" placeholder="••••••••" dir="ltr" autocomplete="current-password" required />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%" id="authSubmitBtn">
+          دخول
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== QUESTION EDITOR MODAL ==================== -->
+  <div class="modal-backdrop hidden" id="questionModal" role="dialog" aria-modal="true" aria-labelledby="qModalTitle">
+    <div class="modal-card modal-lg">
+      <button type="button" class="modal-close" id="btnCloseQModal" aria-label="إغلاق">×</button>
+      <h2 class="modal-title" id="qModalTitle">إضافة سؤال جديد</h2>
+      <p class="modal-sub">أضف سؤالًا دقيقًا مع شرح مختصر ومصدر لتثبيت المعلومة.</p>
+
+      <div class="form-error hidden" id="qFormError"></div>
+
+      <form id="questionForm" novalidate>
+        <input type="hidden" id="qEditId" />
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="qCategory" class="form-label">القسم</label>
+            <select id="qCategory" class="form-select">
+              <option value="prophets">قصص الأنبياء عليهم السلام</option>
+              <option value="seerah">السيرة النبوية والغزوات</option>
+              <option value="quran_history">معلومات قرآنية وتاريخية</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="qDifficulty" class="form-label">مستوى الصعوبة</label>
+            <select id="qDifficulty" class="form-select">
+              <option value="medium">متوسط</option>
+              <option value="hard">صعب</option>
+              <option value="very_hard">صعب جدًا</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="qText" class="form-label">نص السؤال</label>
+          <textarea id="qText" class="form-textarea" placeholder="اكتب السؤال هنا..."></textarea>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="qOpt0" class="form-label">الاختيار (أ)</label>
+            <input type="text" id="qOpt0" class="form-input" />
+          </div>
+          <div class="form-group">
+            <label for="qOpt1" class="form-label">الاختيار (ب)</label>
+            <input type="text" id="qOpt1" class="form-input" />
+          </div>
+          <div class="form-group">
+            <label for="qOpt2" class="form-label">الاختيار (ج)</label>
+            <input type="text" id="qOpt2" class="form-input" />
+          </div>
+          <div class="form-group">
+            <label for="qOpt3" class="form-label">الاختيار (د)</label>
+            <input type="text" id="qOpt3" class="form-input" />
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="qCorrectIndex" class="form-label">الإجابة الصحيحة</label>
+            <select id="qCorrectIndex" class="form-select">
+              <option value="0">الاختيار (أ)</option>
+              <option value="1">الاختيار (ب)</option>
+              <option value="2">الاختيار (ج)</option>
+              <option value="3">الاختيار (د)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="qReference" class="form-label">المرجع / المصدر (اختياري)</label>
+            <input type="text" id="qReference" class="form-input" placeholder="مثال: سورة النساء: 164 أو صحيح البخاري" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="qExplanation" class="form-label">الشرح المختصر</label>
+          <textarea id="qExplanation" class="form-textarea" placeholder="اكتب شرحًا موجزًا ومفيدًا يظهر بعد الإجابة..."></textarea>
+        </div>
+
+        <div style="display:flex; gap:10px; justify-content:flex-end;">
+          <button type="button" class="btn btn-secondary" id="btnCancelQModal">إلغاء</button>
+          <button type="submit" class="btn btn-primary" id="btnSaveQuestion">حفظ السؤال</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
